@@ -54,7 +54,20 @@
             </div>
         </div>
 
-        <form action="{{ route('homepage') }}" method="GET" autocomplete="off">
+        @if(session('error'))
+            <div class="bg-red-100 text-red-700 px-4 py-2 rounded mb-4 text-center">
+                {{ session('error') }}
+            </div>
+        @endif
+        @if($errors->any())
+            <div class="bg-red-100 text-red-700 px-4 py-2 rounded mb-4 text-center">
+                @foreach($errors->all() as $error)
+                    <div>{{ $error }}</div>
+                @endforeach
+            </div>
+        @endif
+        <form action="{{ route('ess.login') }}" method="POST" autocomplete="off">
+            @csrf
             <div class="mb-5">
                 <label class="block text-[14px] font-semibold text-gray-700 mb-1.5 ml-1">NRP</label>
                 <input type="text" name="nrp" required

@@ -46,14 +46,29 @@
                 <a href="{{ route('admin.dashboard') }}" class="text-yellow-500 hover:text-yellow-400">Administrator</a>
             </div>
 
-            <div class="flex items-center gap-3 pl-6 border-l border-white/10">
-                <span class="text-xs font-bold hidden sm:block">{{ request('nrp', 'MIST_USER') }}</span>
-                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center border border-white/20 shadow-lg">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
-                    </svg>
+            @auth
+                <div x-data="{ open: false }" class="relative" @mouseenter="open = true" @mouseleave="open = false">
+                    <button @click="open = !open" class="flex items-center gap-2 text-xs font-bold text-white focus:outline-none">
+                        <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center border border-white/20 shadow-lg">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z" />
+                            </svg>
+                        </div>
+                        <span>{{ Auth::user()->name }}</span>
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                    </button>
+                    <div x-show="open" x-transition class="absolute right-0 mt-2 w-40 bg-white rounded shadow-lg border border-gray-100 py-2 z-50" @mouseenter="open = true" @mouseleave="open = false">
+                        <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+                        <form method="POST" action="{{ route('ess.logout') }}">
+                            @csrf
+                            <button type="submit" class="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50">Logout</button>
+                        </form>
+                    </div>
                 </div>
-            </div>
+            @else
+                <span class="text-xs font-bold hidden sm:block">{{ request('nrp', 'MIST_USER') }}</span>
+            @endauth
+            {{-- Hapus foto profile di luar dropdown, hanya tampil di dalam tombol dropdown --}}
         </div>
     </nav>
 
@@ -73,8 +88,9 @@
         </div>
     </footer>
 
-    {{-- 
-        CUKUP PANGGIL DI SINI SEKALI SAJA. 
+
+    {{--
+        CUKUP PANGGIL DI SINI SEKALI SAJA.
         Pastikan file resources/views/components/popup-announcement.blade.php sudah diisi dengan kode TERBARU yang saya berikan sebelumnya.
     --}}
     @include('components.popup-announcement')

@@ -1,6 +1,8 @@
 <div x-show="openCreate" class="fixed inset-0 z-[99] flex items-center justify-center bg-black/50 backdrop-blur-sm p-4" x-cloak>
     <div @click.away="openCreate = false" class="bg-white rounded-[2.5rem] w-full max-w-3xl max-h-[90vh] overflow-y-auto p-10 text-left shadow-2xl">
         <h2 class="text-2xl font-black text-gray-900 mb-8 tracking-tight">Create Catalog Item</h2>
+
+
         <form action="{{ route('admin.catalog.store') }}" method="POST" class="space-y-6">
             @csrf
             <div class="grid grid-cols-2 gap-6">

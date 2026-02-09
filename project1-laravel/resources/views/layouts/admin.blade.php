@@ -24,6 +24,7 @@
         </div>
 
         <nav class="p-4 space-y-2 flex-grow">
+            {{-- Logout button moved to bottom --}}
             <a href="{{ route('admin.list-asset') }}" class="flex items-center gap-3 px-4 py-3 rounded-xl hover:bg-white/5 transition {{ request()->routeIs('admin.list-asset*') ? 'bg-blue-600 text-white' : 'text-gray-400' }}">
                 <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" /></svg>
                 <span class="text-sm font-semibold">List Asset</span>
@@ -50,10 +51,16 @@
             </a>
         </nav>
 
-        <div class="p-6 border-t border-white/10">
+        <div class="p-6 border-t border-white/10 flex flex-col gap-3">
             <a href="/homepage" class="text-xs text-gray-400 hover:text-white transition uppercase font-bold tracking-widest flex items-center gap-2">
                 ← Back to Portal
             </a>
+            @auth
+                <form method="POST" action="{{ route('ess.logout') }}">
+                    @csrf
+                    <button type="submit" class="w-full bg-red-600 text-white rounded-xl py-2 font-bold hover:bg-red-700 transition-all mt-2">Logout</button>
+                </form>
+            @endauth
         </div>
     </aside>
 
@@ -63,8 +70,24 @@
                 @yield('title', 'System Overview')
             </h2>
             <div class="flex items-center gap-3">
-                <span class="text-xs font-bold text-gray-800">Admin MIST</span>
-                <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xs">A</div>
+                @auth
+                    <div x-data="{ open: false }" class="relative" @mouseenter="open = true" @mouseleave="open = false">
+                        <button @click="open = !open" class="flex items-center gap-2 text-xs font-bold text-gray-800 focus:outline-none">
+                            <div class="w-8 h-8 bg-blue-600 rounded-full flex items-center justify-center text-white font-bold text-xs">A</div>
+                            <span>{{ Auth::user()->name }}</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7" /></svg>
+                        </button>
+                        <div x-show="open" x-transition class="absolute right-0 mt-2 w-40 bg-white rounded shadow-lg border border-gray-100 py-2 z-50" @mouseenter="open = true" @mouseleave="open = false">
+                            <a href="#" class="block px-4 py-2 text-gray-700 hover:bg-gray-100">Profile</a>
+                            <form method="POST" action="{{ route('ess.logout') }}">
+                                @csrf
+                                <button type="submit" class="w-full text-left px-4 py-2 text-red-600 hover:bg-red-50">Logout</button>
+                            </form>
+                        </div>
+                    </div>
+                @else
+                    <span class="text-xs font-bold text-gray-800">Admin MIST</span>
+                @endauth
             </div>
         </header>
 

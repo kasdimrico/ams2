@@ -3,11 +3,18 @@
         <h1 class="text-3xl font-bold text-gray-900 tracking-tight">Asset Catalog</h1>
         <p class="text-gray-500 text-sm">Mapping kategori aset berdasarkan Jabatan & Departemen.</p>
     </div>
-    <button @click="openCreate = true; currentAsset = { level_jabatan: [], job_function: [] }" 
-            class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg hover:bg-blue-700 transition-all flex items-center gap-2">
-        <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
-        Create Catalog Item
-    </button>
+    <div class="flex gap-2 items-center">
+        <form action="{{ route('admin.catalog.import') }}" method="POST" enctype="multipart/form-data" class="flex items-center gap-2">
+            @csrf
+            <input type="file" name="excel_file" accept=".xlsx,.xls" class="block w-36 text-xs text-gray-500 file:mr-2 file:py-1 file:px-2 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-blue-50 file:text-blue-700 hover:file:bg-blue-100" required>
+            <button type="submit" class="bg-green-600 text-white px-4 py-2 rounded-full font-bold text-xs shadow hover:bg-green-700 transition-all">Import Excel</button>
+        </form>
+        <button @click="openCreate = true; currentAsset = { level_jabatan: [], job_function: [] }" 
+                class="bg-blue-600 text-white px-6 py-3 rounded-xl font-bold text-sm shadow-lg hover:bg-blue-700 transition-all flex items-center gap-2">
+            <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 4v16m8-8H4"></path></svg>
+            Create Catalog Item
+        </button>
+    </div>
 </div>
 
 <div class="bg-white border border-gray-200 rounded-2xl overflow-hidden shadow-sm text-left">
