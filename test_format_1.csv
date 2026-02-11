@@ -1,0 +1,4 @@
+asset_id,type,classification,category,item_name,detail_item,description,warranty,price_estimate
+1001,Hardware,Office Equipment,Furniture,Meja Kerja,Standar,Meja kerja simple,12,2500000
+1002,Hardware,Electronic Device,Computer,Laptop,Business,Laptop untuk kantor,24,8500000
+1003,Software,License,Application,Office,Suite,Microsoft Office lengkap,12,1500000

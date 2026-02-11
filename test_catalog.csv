@@ -1,0 +1,6 @@
+asset_id,type,classification,category,item_name,detail_item,description,warranty,price_estimate
+101,Hardware,Office Equipment,Furniture,Meja Kerja Standard,Meja dengan struktur besi,Meja kerja untuk kantor standar,12,2500000
+102,Hardware,Electronic Device,Computer,Laptop Dell Inspiron,Intel Core i5,Laptop untuk pekerjaan office,24,8500000
+103,Software,License,Application,Microsoft Office 365,Office Tools,Paket Office lengkap untuk kantor,12,1500000
+104,Hardware,Office Equipment,Furniture,Kursi Kantor Ergonomis,Kursi dengan sandaran tinggi,Kursi kerja yang nyaman dan ergonomis,12,1800000
+105,Hardware,Electronic Device,Peripheral,Monitor LG 24 inch,Full HD 1920x1080,Monitor untuk desktop setup,24,2200000
